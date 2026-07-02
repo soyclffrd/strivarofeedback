@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strivaro — Coach Tigri Wants Your Feedback</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.1/sweetalert2.all.min.js"></script>
+
+<style>
+  :root{
+    --navy-950:#060a13;
+    --navy-900:#0a1020;
+    --navy-800:#0f1830;
+    --navy-700:#16213f;
+    --navy-600:#1e2c4f;
+    --lime:#c8ff3d;
+    --lime-dim:#a5e026;
+    --orange:#ff6a3d;
+    --orange-dim:#e0552b;
+    --ink-0:#f5f7ff;
+    --ink-1:#c3cbe6;
+    --ink-2:#8891b5;
+    --line:rgba(198,214,255,0.10);
+    --glass:rgba(255,255,255,0.035);
+    --radius-lg:26px;
+    --radius-md:18px;
+    --radius-sm:12px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:
+      radial-gradient(circle at 12% -10%, rgba(200,255,61,0.10), transparent 42%),
+      radial-gradient(circle at 88% 8%, rgba(255,106,61,0.10), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(30,44,79,0.5), transparent 60%),
+      var(--navy-950);
+    color:var(--ink-1);
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* grain texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:1;
+    mix-blend-mode:overlay;
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 clamp(16px, 5vw, 24px) clamp(70px, 12vw, 120px);
+    position:relative;
+    z-index:2;
+    width:100%;
+  }
+
+  img, svg{ max-width:100%; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:clamp(18px, 5vw, 32px) 0 0;
+    flex-wrap:wrap;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Unbounded', sans-serif;
+    font-weight:700;
+    font-size:clamp(13px, 3vw, 15px);
+    letter-spacing:0.12em;
+    color:var(--ink-0);
+  }
+  .logo-dot{
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--lime);
+    box-shadow:0 0 14px 2px rgba(200,255,61,0.6);
+  }
+  .badge{
+    font-family:'Unbounded', sans-serif;
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.1em;
+    color:var(--navy-950);
+    background:linear-gradient(135deg, var(--orange), var(--orange-dim));
+    padding:7px 14px;
+    border-radius:100px;
+    box-shadow:0 4px 18px -4px rgba(255,106,61,0.55);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:clamp(40px, 9vw, 70px) 0 clamp(30px, 6vw, 46px);
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:clamp(11px, 2.6vw, 12.5px);
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--lime);
+    background:rgba(200,255,61,0.08);
+    border:1px solid rgba(200,255,61,0.25);
+    padding:8px 16px;
+    border-radius:100px;
+    margin-bottom:22px;
+    animation:fadeUp 0.7s ease both;
+  }
+  h1{
+    font-family:'Unbounded', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px, 7.5vw, 54px);
+    line-height:1.1;
+    color:var(--ink-0);
+    letter-spacing:-0.01em;
+    animation:fadeUp 0.7s ease 0.08s both;
+    padding:0 4px;
+  }
+  h1 span{
+    color:var(--lime);
+  }
+  .hero p{
+    max-width:520px;
+    margin:18px auto 0;
+    font-size:clamp(14.5px, 3.6vw, 16.5px);
+    line-height:1.6;
+    color:var(--ink-2);
+    animation:fadeUp 0.7s ease 0.16s both;
+    padding:0 6px;
+  }
+  .mascot-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin-top:30px;
+    animation:fadeUp 0.7s ease 0.24s both;
+  }
+  .mascot{
+    width:48px; height:48px;
+    border-radius:16px;
+    background:linear-gradient(150deg, var(--navy-700), var(--navy-800));
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    flex-shrink:0;
+    animation:bob 3.2s ease-in-out infinite;
+  }
+  .speech{
+    font-size:13px;
+    color:var(--ink-2);
+    font-style:italic;
+    max-width:300px;
+    text-align:left;
+    line-height:1.5;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+
+  /* ---------- CARD (glass) ---------- */
+  .card{
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  }
+
+  /* ---------- FEEDBACK FORM ---------- */
+  .form-card{
+    padding:clamp(22px, 5vw, 34px) clamp(16px, 4.5vw, 42px) clamp(26px, 5vw, 38px);
+    margin-top:10px;
+    animation:fadeUp 0.7s ease 0.3s both;
+    width:100%;
+  }
+  .form-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .form-head h2{
+    font-family:'Unbounded', sans-serif;
+    font-size:clamp(16.5px, 4vw, 19px);
+    color:var(--ink-0);
+    font-weight:600;
+  }
+  .form-head span{
+    font-size:12px;
+    color:var(--ink-2);
+  }
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .chip{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-1);
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    transition:all 0.2s ease;
+    user-select:none;
+    flex:0 0 auto;
+  }
+  .chip:hover{
+    border-color:rgba(200,255,61,0.4);
+    color:var(--ink-0);
+  }
+  .chip.active{
+    background:linear-gradient(135deg, rgba(200,255,61,0.16), rgba(200,255,61,0.05));
+    border-color:var(--lime);
+    color:var(--lime);
+  }
+  .chip .dot{
+    width:6px;height:6px;
+    border-radius:50%;
+    background:currentColor;
+    opacity:0.7;
+  }
+
+  label.field-label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+    margin-bottom:9px;
+  }
+
+  input[type="text"]{
+    width:100%;
+    max-width:100%;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:13px 16px;
+    color:var(--ink-0);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:16px;
+    margin-bottom:20px;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  input[type="text"]::placeholder{color:var(--ink-2); opacity:0.7;}
+  input[type="text"]:focus{
+    outline:none;
+    border-color:rgba(200,255,61,0.45);
+    background:rgba(255,255,255,0.045);
+  }
+
+  textarea{
+    width:100%;
+    max-width:100%;
+    min-height:150px;
+    resize:vertical;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:16px;
+    color:var(--ink-0);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    margin-bottom:8px;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  textarea::placeholder{color:var(--ink-2); opacity:0.7;}
+  textarea:focus{
+    outline:none;
+    border-color:rgba(200,255,61,0.45);
+    background:rgba(255,255,255,0.045);
+  }
+
+  .char-count{
+    text-align:right;
+    font-size:11.5px;
+    color:var(--ink-2);
+    margin-bottom:22px;
+  }
+
+  .submit-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .privacy-note{
+    font-size:11.5px;
+    color:var(--ink-2);
+    max-width:280px;
+    line-height:1.5;
+  }
+
+  button.submit-btn{
+    font-family:'Unbounded', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.02em;
+    color:var(--navy-950);
+    background:linear-gradient(135deg, var(--lime), var(--lime-dim));
+    border:none;
+    padding:15px 26px;
+    border-radius:100px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    box-shadow:0 10px 30px -8px rgba(200,255,61,0.45);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+    white-space:nowrap;
+    width:100%;
+  }
+  button.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 36px -8px rgba(200,255,61,0.6);
+  }
+  button.submit-btn:active{transform:translateY(0);}
+  button.submit-btn:disabled{
+    opacity:0.6;
+    cursor:default;
+    transform:none;
+  }
+  button.submit-btn svg{width:16px; height:16px;}
+
+  /* ---------- HISTORY ---------- */
+  .history-section{
+    margin-top:56px;
+    animation:fadeUp 0.7s ease 0.38s both;
+  }
+  .history-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .history-head h3{
+    font-family:'Unbounded', sans-serif;
+    font-size:17px;
+    color:var(--ink-0);
+    font-weight:600;
+  }
+  .history-head p{
+    font-size:12px;
+    color:var(--ink-2);
+  }
+  .clear-link{
+    font-size:12px;
+    color:var(--ink-2);
+    background:none;
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .clear-link:hover{
+    border-color:rgba(255,106,61,0.5);
+    color:var(--orange);
+  }
+
+  .empty-state{
+    padding:44px 24px;
+    text-align:center;
+    color:var(--ink-2);
+    font-size:13.5px;
+    border:1px dashed var(--line);
+    border-radius:var(--radius-md);
+  }
+
+  .wall{
+    display:grid;
+    gap:14px;
+  }
+  .entry{
+    padding:20px 22px;
+    border-radius:var(--radius-md);
+    background:rgba(255,255,255,0.028);
+    border:1px solid var(--line);
+    position:relative;
+    animation:entryIn 0.45s ease both;
+  }
+  @keyframes entryIn{
+    from{opacity:0; transform:translateY(10px) scale(0.99);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+  .entry-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+    gap:10px;
+  }
+  .entry-tag{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:100px;
+  }
+  .entry-tag.bug{background:rgba(255,106,61,0.14); color:var(--orange);}
+  .entry-tag.idea{background:rgba(200,255,61,0.14); color:var(--lime);}
+  .entry-tag.praise{background:rgba(150,180,255,0.14); color:#a9bcff;}
+  .entry-tag.other{background:rgba(255,255,255,0.08); color:var(--ink-1);}
+
+  .entry-time{
+    font-size:11px;
+    color:var(--ink-2);
+    white-space:nowrap;
+  }
+  .entry-name{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink-0);
+    margin-bottom:6px;
+  }
+  .entry-msg{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--ink-1);
+    white-space:pre-wrap;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:70px;
+    text-align:center;
+    color:var(--ink-2);
+    font-size:12px;
+    letter-spacing:0.03em;
+  }
+  footer span{color:var(--orange);}
+
+  /* SweetAlert theme overrides */
+  .swal2-popup.strivaro-popup{
+    background:linear-gradient(160deg, var(--navy-800), var(--navy-900)) !important;
+    border:1px solid var(--line);
+    border-radius:24px !important;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,0.7);
+  }
+  .swal2-title.strivaro-title{
+    font-family:'Unbounded', sans-serif !important;
+    color:var(--ink-0) !important;
+    font-size:20px !important;
+  }
+  .swal2-html-container.strivaro-text{
+    font-family:'Plus Jakarta Sans', sans-serif !important;
+    color:var(--ink-2) !important;
+    font-size:14px !important;
+  }
+  .swal2-confirm.strivaro-confirm{
+    font-family:'Unbounded', sans-serif !important;
+    background:linear-gradient(135deg, var(--lime), var(--lime-dim)) !important;
+    color:var(--navy-950) !important;
+    font-size:12.5px !important;
+    border-radius:100px !important;
+    padding:11px 26px !important;
+    box-shadow:0 10px 26px -8px rgba(200,255,61,0.5) !important;
+  }
+  .swal2-icon.swal2-success{
+    border-color:var(--lime) !important;
+  }
+  .swal2-icon.swal2-success [class^='swal2-success-line']{
+    background-color:var(--lime) !important;
+  }
+  .swal2-icon.swal2-success .swal2-success-ring{
+    border-color:rgba(200,255,61,0.35) !important;
+  }
+
+  @media (max-width:600px){
+    .submit-row{flex-direction:column; align-items:stretch;}
+    button.submit-btn{justify-content:center;}
+    .privacy-note{max-width:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="logo"><span class="logo-dot"></span>STRIVARO</div>
+    <div class="badge">FEEDBACK</div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">● Coach Tigri is listening</div>
+    <h1>Tell us what's working —<br>and what <span>isn't.</span></h1>
+    <p>Every rep, every rest timer, every meal you log — we built it for you. Drop your thoughts below and help shape where Strivaro goes next.</p>
+    <div class="mascot-row">
+      <div class="mascot">🐯</div>
+      <div class="speech">"Don't hold back — bugs, ideas, roasts, all welcome. I can take it."</div>
+    </div>
+  </section>
+
+  <form class="card form-card" id="feedbackForm">
+    <div class="form-head">
+      <h2>Share your feedback</h2>
+      <span>Takes about 30 seconds</span>
+    </div>
+
+    <div class="chip-row" id="typeChips">
+      <div class="chip active" data-type="idea"><span class="dot"></span>Suggestion</div>
+      <div class="chip" data-type="bug"><span class="dot"></span>Bug report</div>
+      <div class="chip" data-type="praise"><span class="dot"></span>Praise</div>
+      <div class="chip" data-type="other"><span class="dot"></span>Something else</div>
+    </div>
+
+    <label class="field-label" for="nameInput">Name (optional)</label>
+    <input type="text" id="nameInput" placeholder="What should Coach Tigri call you?">
+
+    <label class="field-label" for="messageInput">Your message</label>
+    <textarea id="messageInput" placeholder="Write freely — what do you love, what's annoying, what do you wish existed?" maxlength="1200" required></textarea>
+    <div class="char-count"><span id="charCount">0</span> / 1200</div>
+
+    <div class="submit-row">
+      <p class="privacy-note">Your message is sent straight to our inbox. Nothing is shared publicly — your feedback history below is stored securely in the database.</p>
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Post feedback
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </form>
+
+  <section class="history-section">
+    <div class="history-head">
+      <div>
+        <h3>Your feedback log</h3>
+        <p>Only visible to you, saved on this browser</p>
+      </div>
+      <button class="clear-link" id="clearHistory">Clear history</button>
+    </div>
+    <div id="wallContainer">
+      <div class="empty-state" id="emptyState">No feedback posted yet — be the first entry on your wall.</div>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+
+  <footer>Built with <span>♥</span> by the Strivaro team — thank you for training with us.</footer>
+
+</div>
+
+<script>
+  const API_BASE = window.location.origin;
+
+  const chips = document.querySelectorAll("#typeChips .chip");
+  const messageInput = document.getElementById("messageInput");
+  const nameInput = document.getElementById("nameInput");
+  const charCount = document.getElementById("charCount");
+  const form = document.getElementById("feedbackForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const wall = document.getElementById("wall");
+  const emptyState = document.getElementById("emptyState");
+  const clearHistoryBtn = document.getElementById("clearHistory");
+
+  let activeType = "idea";
+  const typeLabels = { idea: "Suggestion", bug: "Bug report", praise: "Praise", other: "Other" };
+
+  chips.forEach(chip => {
+    chip.addEventListener("click", () => {
+      chips.forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeType = chip.dataset.type;
+    });
+  });
+
+  messageInput.addEventListener("input", () => {
+    charCount.textContent = messageInput.value.length;
+  });
+
+  function formatTime(iso){
+    const d = new Date(iso);
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · " +
+           d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function fetchFeedback(){
+    try{
+      const res = await fetch(`${API_BASE}/api/feedback`);
+      const json = await res.json();
+      return json.success ? json.data : [];
+    }catch(err){
+      console.error("Failed to fetch feedback:", err);
+      return [];
+    }
+  }
+
+  async function renderWall(){
+    const history = await fetchFeedback();
+    wall.innerHTML = "";
+    if(history.length === 0){
+      emptyState.style.display = "block";
+      return;
+    }
+    emptyState.style.display = "none";
+    history.forEach(item => {
+      const entry = document.createElement("div");
+      entry.className = "entry";
+      entry.innerHTML = `
+        <div class="entry-top">
+          <span class="entry-tag ${item.type}">${typeLabels[item.type] || "Other"}</span>
+          <span class="entry-time">${formatTime(item.time)}</span>
+        </div>
+        ${item.name ? `<div class="entry-name">${escapeHtml(item.name)}</div>` : ""}
+        <div class="entry-msg">${escapeHtml(item.message)}</div>
+      `;
+      wall.appendChild(entry);
+    });
+  }
+
+  clearHistoryBtn.addEventListener("click", () => {
+    Swal.fire({
+      title: "Clear all feedback?",
+      text: "This will permanently delete all feedback from the server.",
+      showCancelButton: true,
+      confirmButtonText: "Clear it",
+      cancelButtonText: "Keep it",
+      background: "transparent",
+      customClass: {
+        popup: "strivaro-popup",
+        title: "strivaro-title",
+        htmlContainer: "strivaro-text",
+        confirmButton: "strivaro-confirm"
+      }
+    }).then(async (res) => {
+      if(res.isConfirmed){
+        try{
+          await fetch(`${API_BASE}/api/feedback`, { method: "DELETE" });
+          renderWall();
+        }catch(err){
+          console.error("Failed to clear feedback:", err);
+        }
+      }
+    });
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = messageInput.value.trim();
+    if(!message){
+      messageInput.focus();
+      return;
+    }
+
+    const name = nameInput.value.trim();
+    const payload = { type: activeType, name, message, time: new Date().toISOString() };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Posting…";
+
+    try{
+      const res = await fetch(`${API_BASE}/api/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const json = await res.json();
+
+      if(!json.success){
+        throw new Error(json.error || "Failed to save feedback.");
+      }
+
+      form.reset();
+      charCount.textContent = "0";
+      chips.forEach(c => c.classList.remove("active"));
+      document.querySelector('.chip[data-type="idea"]').classList.add("active");
+      activeType = "idea";
+
+      await renderWall();
+
+      Swal.fire({
+        icon: "success",
+        title: "Thank you for your feedback!",
+        text: "Coach Tigri is taking notes and passing it straight to the team. 💪",
+        confirmButtonText: "You're welcome",
+        background: "transparent",
+        customClass: {
+          popup: "strivaro-popup",
+          title: "strivaro-title",
+          htmlContainer: "strivaro-text",
+          confirmButton: "strivaro-confirm"
+        }
+      });
+
+    }catch(err){
+      Swal.fire({
+        icon: "error",
+        title: "Something went wrong",
+        text: err.message || "Your feedback couldn't be sent right now — please try again in a moment.",
+        confirmButtonText: "Got it",
+        background: "transparent",
+        customClass: {
+          popup: "strivaro-popup",
+          title: "strivaro-title",
+          htmlContainer: "strivaro-text",
+          confirmButton: "strivaro-confirm"
+        }
+      });
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = 'Post feedback <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+    }
+  });
+
+  renderWall();
+</script>
+
+</body>
+</html>

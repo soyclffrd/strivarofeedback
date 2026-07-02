@@ -1,0 +1,31 @@
+# ─── Environment ───
+backend/.env
+.env
+.env.local
+.env.*.local
+
+# ─── Node ───
+node_modules/
+backend/node_modules/
+
+# ─── SQLite database ───
+backend/feedback.db
+backend/feedback.db-shm
+backend/feedback.db-wal
+
+# ─── OS files ───
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ─── IDE ───
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ─── Logs ───
+*.log
+npm-debug.log*
